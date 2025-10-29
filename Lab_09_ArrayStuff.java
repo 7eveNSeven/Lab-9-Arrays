@@ -73,7 +73,7 @@ public class Lab_09_ArrayStuff {
         // Try to use SafeInput if available, otherwise fallback:
         try {
             // If SafeInput class exists and has getRangedInt(Scanner,String,int,int)
-            Class> si = Class.forName("SafeInput");
+            Class<?> si = Class.forName("SafeInput");
             // We assume signature: SafeInput.getRangedInt(Scanner,String,int,int)
             searchVal1 = (int) si.getMethod("getRangedInt", Scanner.class, String.class, int.class, int.class)
                     .invoke(null, in, "Enter a value to count", 1, 100);
@@ -95,7 +95,7 @@ public class Lab_09_ArrayStuff {
         System.out.println("Task 7: Enter a value to find its first occurrence in the array.");
         int searchVal2;
         try {
-            Class> si = Class.forName("SafeInput");
+            Class<?> si = Class.forName("SafeInput");
             searchVal2 = (int) si.getMethod("getRangedInt", Scanner.class, String.class, int.class, int.class)
                     .invoke(null, in, "Enter a value to find first occurrence", 1, 100);
         } catch (Exception e) {
@@ -138,7 +138,8 @@ public class Lab_09_ArrayStuff {
 
     /**
      * Task 9: static method to return average of int array values as double.
-     * Signature in textbook used int[] 
+     * Signature in textbook used int[]
+     */
     public static double getAverage(int values[]) {
         if (values == null || values.length == 0) {
             return 0.0;
